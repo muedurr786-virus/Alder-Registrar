@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized registrar administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student profile containing PII restricted strictly to owner and admins.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^([a-zA-Z0-9_\\-]+)?$"
+        },
+        "studentCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "semester": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "guardianPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive", "graduated"]
+        },
+        "hasCustomAvatar": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "studentCode",
+        "fullName",
+        "email",
+        "phone",
+        "department",
+        "semester",
+        "dateOfBirth",
+        "address",
+        "guardianName",
+        "guardianPhone",
+        "bio",
+        "role",
+        "status",
+        "hasCustomAvatar",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Avatar": {
+      "title": "Avatar",
+      "description": "Compact resized student profile photo stored separately from student records.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^([a-zA-Z0-9_\\-]+)?$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 90000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "dataUrl", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic course catalog entry managed strictly by admins.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "instructor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "credits": {
+          "type": "number"
+        },
+        "semester": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "department",
+        "instructor",
+        "credits",
+        "semester",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Single student attendance entry for a course session date.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^([a-zA-Z0-9_\\-]+)?$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "courseId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent", "late", "excused"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "markedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "ownerUid",
+        "studentName",
+        "courseId",
+        "courseCode",
+        "courseTitle",
+        "date",
+        "status",
+        "note",
+        "markedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Assessment grade entry belonging to a student and course.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^([a-zA-Z0-9_\\-]+)?$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "courseId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "assessmentTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "assessmentType": {
+          "type": "string",
+          "enum": ["assignment", "quiz", "midterm", "final", "lab"]
+        },
+        "score": {
+          "type": "number"
+        },
+        "maxScore": {
+          "type": "number"
+        },
+        "letterGrade": {
+          "type": "string",
+          "enum": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F"]
+        },
+        "semester": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "gradedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "ownerUid",
+        "studentName",
+        "courseId",
+        "courseCode",
+        "courseTitle",
+        "assessmentTitle",
+        "assessmentType",
+        "score",
+        "maxScore",
+        "letterGrade",
+        "semester",
+        "remarks",
+        "gradedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Tracks one-time sample dataset initialization by an admin.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registrar admin role allowlist."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student profile documents with strict owner/admin PII isolation."
+    },
+    "/avatars/{studentId}": {
+      "schema": { "$ref": "#/entities/Avatar" },
+      "description": "Resized student profile photos decoupled from student record documents."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Course catalog entries."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Daily course attendance records linked to students and courses."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" },
+      "description": "Student assessment grades linked to students and courses."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "System metadata for one-time admin seeding."
+    }
+  }
+}

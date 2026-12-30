@@ -1,0 +1,6 @@
+{
+  "name": "Alder Registrar",
+  "description": "Student management system with attendance tracking, grade reporting, student profile management with photo uploads, a separate admin console, and a companion Python Django backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
